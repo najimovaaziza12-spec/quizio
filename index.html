@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Quizio</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="aurora aurora-left"></div>
+  <div class="aurora aurora-right"></div>
+  <div class="aurora aurora-center"></div>
+
+  <!-- Yuqori o‘ng boshqaruv: Til va Ovoz -->
+  <header class="top-controls" aria-label="Boshqaruv paneli">
+    <button id="langBtn" type="button" class="top-chip lang-btn" title="Til">
+      <span>UZ / EN</span>
+    </button>
+
+    <div class="sound-control">
+      <button
+        id="soundBtn"
+        type="button"
+        class="top-chip sound-btn"
+        aria-expanded="false"
+        aria-controls="soundPopover"
+        aria-label="Ovoz sozlamalari"
+        title="Ovoz sozlamalari"
+      >
+        <span id="soundIcon" aria-hidden="true">🔊</span>
+      </button>
+
+      <div id="soundPopover" class="sound-popover hidden" role="dialog" aria-label="Ovoz balandligi">
+        <div class="sound-popover-head">
+          <span class="sound-label">Ovoz</span>
+          <span id="volumeValue" class="volume-value">80%</span>
+        </div>
+
+        <input
+          id="volumeSlider"
+          type="range"
+          min="0"
+          max="100"
+          value="80"
+          class="volume-slider"
+          aria-label="Ovoz balandligi"
+        />
+
+        <button id="muteToggleBtn" type="button" class="mute-toggle-btn">
+          O‘chirish
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Chap va o‘ng chetlardagi VIP animatsion stikerlar va mayda shakllar -->
+  <div id="vipStickers" class="vip-stickers" aria-label="Interaktiv stikerlar">
+    <!-- Chap chet -->
+    <button type="button" class="sticker s-left s-q1" data-glyph="?" title="Stiker">?</button>
+    <button type="button" class="sticker s-left s-compass" data-glyph="🧭" title="Stiker">🧭</button>
+    <button type="button" class="sticker s-left s-book" data-glyph="📘" title="Stiker">📘</button>
+    <button type="button" class="sticker s-left s-bulb" data-glyph="💡" title="Stiker">💡</button>
+    <button type="button" class="sticker s-left s-q2" data-glyph="?" title="Stiker">?</button>
+    <button type="button" class="sticker s-left s-rocket" data-glyph="🚀" title="Stiker">🚀</button>
+    <button type="button" class="sticker s-left s-globe" data-glyph="🌍" title="Stiker">🌍</button>
+    <span class="shape sh-left sh-ring-1"></span>
+    <span class="shape sh-left sh-dot-1"></span>
+    <span class="shape sh-left sh-diamond-1"></span>
+    <span class="shape sh-left sh-spark-1">✦</span>
+
+    <!-- O‘ng chet -->
+    <button type="button" class="sticker s-right s-trophy" data-glyph="🏆" title="Stiker">🏆</button>
+    <button type="button" class="sticker s-right s-q3" data-glyph="?" title="Stiker">?</button>
+    <button type="button" class="sticker s-right s-bulb-2" data-glyph="💡" title="Stiker">💡</button>
+    <button type="button" class="sticker s-right s-compass-2" data-glyph="🧭" title="Stiker">🧭</button>
+    <button type="button" class="sticker s-right s-book-2" data-glyph="📗" title="Stiker">📗</button>
+    <button type="button" class="sticker s-right s-star" data-glyph="⭐" title="Stiker">⭐</button>
+    <button type="button" class="sticker s-right s-gamepad" data-glyph="🎮" title="Stiker">🎮</button>
+    <span class="shape sh-right sh-ring-2"></span>
+    <span class="shape sh-right sh-dot-2"></span>
+    <span class="shape sh-right sh-diamond-2"></span>
+    <span class="shape sh-right sh-spark-2">✦</span>
+  </div>
+
+  <main class="stage">
+    <!-- Bosh sahifa -->
+    <section id="homeScreen" class="brand-card">
+      <div class="logo-ring">
+        <img src="Quizio.jpg" alt="Quizio logotipi" class="logo-img" />
+      </div>
+
+      <div class="home-actions">
+        <button id="startBtn" type="button" class="start-btn">Boshlash</button>
+      </div>
+    </section>
+
+    <!-- Kategoriyalar menyusi -->
+    <section id="categoryScreen" class="category-panel hidden" aria-label="Kategoriyalar">
+      <div class="panel-top">
+        <div>
+          <h2 class="panel-title">Kategoriya tanlang</h2>
+          <p class="panel-desc">24 ta mavzudan birini yoki aralash rejimni tanlang</p>
+        </div>
+        <button id="backHomeBtn" type="button" class="ghost-btn">Orqaga</button>
+      </div>
+
+      <div class="filter-bar">
+        <button type="button" class="filter-btn active" data-group="all">Barchasi (24)</button>
+        <button type="button" class="filter-btn" data-group="science">Fanlar (12)</button>
+        <button type="button" class="filter-btn" data-group="fun">Qiziqarli va Zukkolik (12)</button>
+      </div>
+
+      <button id="mixBtn" type="button" class="mix-btn">
+        <span>Aralash (Mix) rejim</span>
+        <small>Barcha mavzulardan aralash savollar</small>
+      </button>
+
+      <div id="categoryGrid" class="category-grid"></div>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
